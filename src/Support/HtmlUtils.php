@@ -85,6 +85,9 @@ class HtmlUtils
         return \array_values(\array_filter($tokens, static fn (string $token): bool => $token !== ''));
     }
 
+    /**
+     * @param non-empty-string $tag
+     */
     public static function addClass(string $html, string $tag, string $class): string
     {
         $processor = new WP_HTML_Tag_Processor($html);
