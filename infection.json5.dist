@@ -50,4 +50,7 @@
     // these guards, so the residue is left visible and counted instead.
     minMsi: 94,
     minCoveredMsi: 95,
+    // CI only mutates the changed lines. A diff with nothing to mutate, such as
+    // a docblock, would otherwise count as 0% and fail.
+    ignoreMsiWithNoMutations: true,
 }
