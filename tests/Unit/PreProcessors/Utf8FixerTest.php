@@ -79,6 +79,24 @@ final class Utf8FixerTest extends TestCase
         $this->assertStringContainsString('world', $result);
     }
 
+    /**
+     * These look like complete multibyte sequences but are not valid UTF-8.
+     * portable-utf8 6 left them in place.
+     */
+    public function testStripsWellFormedButInvalidSequences(): void
+    {
+        $sequences = [
+            'overlong "<"' => "\xC0\xBC",
+            'overlong NUL' => "\xC0\x80",
+            'UTF-16 surrogate' => "\xED\xA0\x80",
+            'code point above U+10FFFF' => "\xF4\x90\x80\x80",
+        ];
+
+        foreach ($sequences as $label => $bytes) {
+            $this->assertSame('ab', $this->fixer->process("a{$bytes}b"), $label);
+        }
+    }
+
     public function testPreservesEmoji(): void
     {
         $input = '<p>Hello 🌍🎉</p>';

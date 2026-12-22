@@ -50,7 +50,8 @@
         "slevomat/coding-standard": "^8.22",
         "syde/phpcs": "^1.0",
         "szepeviktor/phpstan-wordpress": "^2.0",
-        "voku/portable-utf8": "^6"
+        "voku/portable-ascii": "3.1.0 as 2.1.1",
+        "voku/portable-utf8": "^7"
     },
     "suggest": {
         "voku/portable-utf8": "Enables Utf8Fixer, which repairs mojibake and invalid byte sequences in legacy content."
